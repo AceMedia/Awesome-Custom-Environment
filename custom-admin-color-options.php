@@ -4,6 +4,8 @@ Plugin Name: Custom Admin Color Options
 Description: Adds color scheme options to the WordPress admin bar on all wp-admin pages with live preview.
 Version: 0.420.0
 Author: Shane Rounce
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 if (!defined('ABSPATH')) exit;
