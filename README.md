@@ -1,73 +1,68 @@
-### Awesome Custom Environment (ACE)
-Contributors: Shane Rounce  
-Tags: admin theme, color palette, dark mode, WordPress customization  
-Tested up to: 6.7  
-Stable tag: 0.420.0  
-License: GPL-2.0-or-later  
-License URI: https://www.gnu.org/licenses/gpl-2.0.html  
+# Awesome Custom Environment (ACE)
 
-Awesome Custom Environment (ACE) offers a powerful, intuitive way to customize the WordPress admin dashboard’s color palette and theme settings. This plugin includes options for day and night modes, color customization of the admin bar, and introduces a new React-based UI for creating custom color themes.
+Customise the WordPress admin colour scheme, with day and night modes and a React-based colour theme editor. The plugin header name is "Custom Admin Color Options".
 
----
+By Shane Rounce / AceMedia.
 
-### Description
+## Features
 
-ACE empowers WordPress administrators to personalize their dashboard's appearance with flexible color customization options. Designed for multi-user adaptability and ease of use, ACE is ideal for users looking to apply brand colors or adjust color schemes for accessibility and comfort in different lighting conditions. The latest version introduces a React-based UI for creating custom admin themes, simplifying the process of color customization even further.
+- Custom colour palettes for the admin interface, created in a React-based settings UI.
+- Day and night modes, switchable from the admin bar.
+- Per-user preferences: day, night and default colour schemes are stored per user.
+- Day and night scheme options on each user's profile screen.
+- Admin bar colour control.
 
-Key Features:
-- **Custom Color Palettes**: Create and save unique color palettes to apply across the admin interface.
-- **Day and Night Mode Switching**: Toggle between light and dark modes directly from the top admin bar or within settings for adaptable usage.
-- **Admin Bar Color Control**: Customize the color of the top admin bar independently to match your theme or preferences.
-- **Palette Management**: Save and organize multiple color palettes, allowing users to easily switch between themes.
-- **React-based UI for Color Theme Creation**: Includes an interactive interface for creating and editing custom color themes with live previews.
-- **User-Based Preferences**: Each WordPress user can choose their own theme, making ACE ideal for multi-user setups.
-- **Accessibility Enhancements**: Improved contrast options for better readability and accessibility.
+## Requirements
 
----
+- WordPress (no minimum stated in the plugin header; `readme.txt` lists tested up to 6.7)
+- PHP 7.4 or later (as stated in `readme.txt`)
 
-### Installation
+## Installation
 
-1. Upload the plugin files to `/wp-content/plugins/ace-custom-environment` or install the plugin directly from the WordPress plugins screen.
-2. Activate the plugin via the WordPress 'Plugins' screen.
-3. Navigate to **Settings > Admin Color Options** to begin customizing your admin color theme.
+### From a release (recommended)
 
----
+1. Download the zip from the [latest GitHub Release](https://github.com/AceMedia/Awesome-Custom-Environment/releases/latest).
+2. In WordPress go to **Plugins > Add New > Upload Plugin**, choose the zip and click **Install Now**.
+3. Click **Activate**.
 
-### Frequently Asked Questions
+### From source
 
-**Q: How do I toggle between day and night modes?**  
-A: You can toggle between modes using the switch in the top admin bar or adjust preferences in **Settings > Admin Color Options**.
+```bash
+git clone https://github.com/AceMedia/Awesome-Custom-Environment.git ace-custom-environment
+cd ace-custom-environment
+npm install
+npm run build
+npm run plugin-zip
+```
 
-**Q: How do I create a new color palette?**  
-A: Use the React-based interface in **Settings > Admin Color Options** to create and save custom color themes with live previews.
+Upload the generated zip, or copy the folder into `wp-content/plugins/` and activate it.
 
-**Q: Can each user set their own admin theme?**  
-A: Yes! Each WordPress user can personalize their admin colors and modes independently, allowing for a fully tailored user experience.
+## Usage
 
-**Q: How can I set a specific color for the admin bar?**  
-A: You’ll find an option to choose and preview a color for the top admin bar within the **Settings > Admin Color Options** page.
+1. Open **Color Options** in the admin menu (requires `manage_options`) to create and preview palettes.
+2. Use the day and night switch in the admin bar to change mode.
+3. Each user can set their day and night schemes on their own profile screen.
 
----
+## Configuration
 
-### Screenshots
+Colour choices are saved per user in user meta (`admin_color`, `day_color_scheme`, `night_color_scheme`, `default_color_scheme`). The settings UI reads and writes through a `wp/v2/color-options` REST route, where writes require `manage_options`.
 
-1. **Settings Screen** - Main interface for selecting color palettes, toggling modes, and managing admin bar color.
-2. **React UI for Theme Creation** - Interface for building and saving custom color themes.
+## Development
 
----
+```bash
+npm install
+npm start          # watch JavaScript and Sass
+npm run build      # clean, then build JavaScript and Sass
+npm run build-js
+npm run build-css
+npm run lint:js
+npm run lint:css
+npm run format
+npm run plugin-zip
+```
 
-### Changelog
+## Licence
 
-**0.420.0**
-- Initial beta release.
-- Added support for custom admin color palettes.
-- Integrated day and night mode switching via the admin bar.
-- Introduced palette management for saving multiple themes.
-- Launched React-based UI for creating and previewing custom admin color themes.
-- Enhanced user-specific preferences for a multi-user environment.
+GPL-2.0-or-later. See [LICENSE](LICENSE) and <https://www.gnu.org/licenses/gpl-2.0.html>.
 
----
-
-### Additional Information
-
-ACE provides WordPress users with a customizable admin experience, allowing personalized color themes, accessibility enhancements, and efficient color theme management. Whether you’re applying brand colors or improving readability, ACE’s dynamic admin theme options simplify the process.
+Author: Shane Rounce / AceMedia. Repository: <https://github.com/AceMedia/Awesome-Custom-Environment>
