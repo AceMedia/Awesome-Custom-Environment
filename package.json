@@ -1,6 +1,6 @@
 {
   "name": "custom-admin-color-options",
-  "version": "0.420.0",
+  "version": "0.421.0",
   "description": "WordPress admin color scheme options with live preview",
   "author": "Shane Rounce",
   "license": "GPL-2.0-or-later",
@@ -17,7 +17,7 @@
     "lint:css": "wp-scripts lint-style src/scss/**/*.scss --fix",
     "lint:js": "wp-scripts lint-js src/**/*.js",
     "packages-update": "wp-scripts packages-update",
-    "plugin-zip": "wp-scripts plugin-zip"
+    "plugin-zip": "wp-scripts plugin-zip && rm -rf .zip-stage && mkdir -p .zip-stage && unzip -q custom-admin-color-options.zip -d .zip-stage && mv .zip-stage/custom-admin-color-options .zip-stage/ace-custom-environment && rm custom-admin-color-options.zip && (cd .zip-stage && zip -qrX ../ace-custom-environment.zip ace-custom-environment) && rm -rf .zip-stage"
   },
   "devDependencies": {
     "@wordpress/scripts": "^30.3.0",

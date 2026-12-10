@@ -2,9 +2,9 @@
 Contributors: shanerounce
 Tags: admin, colour scheme, dashboard, customisation, branding
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.420.0
+Stable tag: 0.421.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,11 @@ Awesome Custom Environment (ACE) offers a powerful, intuitive way to customise t
 Open an issue on the plugin's GitHub repository.
 
 == Changelog ==
+
+= 0.421.0 =
+* The release ZIP now unpacks into ace-custom-environment, the folder sites already use, so uploading it upgrades the plugin in place.
+* Palette CSS only accepts class-name characters in palette names and colour characters in colours, and is printed through wp_kses.
+* Plugin Check clean-up: direct file access guard and a UTC clock call that gives the same hour as before. Tested up to WordPress 7.2.
 
 = 0.420.0 =
 * Initial public release.

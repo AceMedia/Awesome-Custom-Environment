@@ -1,4 +1,8 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class CustomAdminColorOptions {
     private $color_scheme_manager;
     private $day_night_manager;
@@ -188,13 +192,18 @@ function register_custom_admin_color_palettes() {
             );
 
             add_action('admin_head', function() use ($palette, $colors) {
-                echo generate_custom_palette_css($palette['name'], $colors);
+                echo wp_kses(generate_custom_palette_css($palette['name'], $colors), array('style' => array('id' => array(), 'type' => array())));
             });
         }
     }
 }
 
 function generate_custom_palette_css($palette_name, $colors) {
+    // Only class-name characters in the name, and only characters a CSS colour needs in each colour.
+    $palette_name = sanitize_html_class($palette_name);
+    $colors       = array_map(static function ($color) {
+        return preg_replace('/[^#a-zA-Z0-9(),.%\s-]/', '', (string) $color);
+    }, (array) $colors);
     $css = "<style id='custom-admin-palette-{$palette_name}' type='text/css'>\n";
     $css .= "body.admin-color-{$palette_name} {\n";
     $css .= "  --admin-color-primary: {$colors[0]};\n";

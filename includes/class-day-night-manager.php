@@ -10,7 +10,8 @@ class DayNightManager {
     }
 
     public function is_daytime() {
-        $current_hour = (int) date('G');
+        // WordPress runs PHP in UTC, so this is the same hour date('G') gave.
+        $current_hour = (int) gmdate('G');
         return ($current_hour >= 6 && $current_hour < 18);
     }
 
