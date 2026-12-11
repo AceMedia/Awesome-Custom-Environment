@@ -152,13 +152,13 @@ function update_color_options($request) {
         foreach ($palettes as $palette) {
             // Ensure each palette has an ID, name, and colors array
             if (!isset($palette['id'], $palette['name'], $palette['colors']) || !is_array($palette['colors'])) {
-                return new WP_Error('invalid_data', __('Invalid palette structure.', 'custom-admin-color-options'), array('status' => 400));
+                return new WP_Error('invalid_data', __('Invalid palette structure.', 'ace-custom-environment'), array('status' => 400));
             }
 
             // Ensure each color in the palette has an ID, name, and color value
             foreach ($palette['colors'] as $color) {
                 if (!isset($color['id'], $color['name'], $color['color'])) {
-                    return new WP_Error('invalid_data', __('Invalid color structure.', 'custom-admin-color-options'), array('status' => 400));
+                    return new WP_Error('invalid_data', __('Invalid color structure.', 'ace-custom-environment'), array('status' => 400));
                 }
             }
         }
@@ -168,7 +168,7 @@ function update_color_options($request) {
         return rest_ensure_response(array('success' => true));
     }
 
-    return new WP_Error('invalid_data', __('Invalid palette data.', 'custom-admin-color-options'), array('status' => 400));
+    return new WP_Error('invalid_data', __('Invalid palette data.', 'ace-custom-environment'), array('status' => 400));
 }
 
 

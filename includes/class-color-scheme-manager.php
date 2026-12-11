@@ -21,7 +21,7 @@ class ColorSchemeManager {
         check_ajax_referer('color_scheme_nonce', 'nonce');
 
         if (!current_user_can('edit_user', get_current_user_id())) {
-            wp_send_json_error(__('Permission denied', 'custom-admin-color-options'));
+            wp_send_json_error(__('Permission denied', 'ace-custom-environment'));
         }
 
         $color = sanitize_text_field($_POST['color']);
@@ -34,7 +34,7 @@ class ColorSchemeManager {
         check_ajax_referer('color_scheme_nonce', 'nonce');
 
         if (!current_user_can('edit_user', get_current_user_id())) {
-            wp_send_json_error(__('Permission denied', 'custom-admin-color-options'));
+            wp_send_json_error(__('Permission denied', 'ace-custom-environment'));
         }
 
         $theme = sanitize_text_field($_POST['theme']);

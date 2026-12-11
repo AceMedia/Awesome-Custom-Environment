@@ -72,16 +72,16 @@ const ColorOptionsApp = () => {
             method: 'POST',
             data: { palettes }
         }).then(() => {
-            setMessage(__('Palettes saved successfully!', 'custom-admin-color-options'));
+            setMessage(__('Palettes saved successfully!', 'ace-custom-environment'));
         }).catch((error) => {
             console.error('Error saving palettes:', error);
-            setMessage(__('Error saving palettes.', 'custom-admin-color-options'));
+            setMessage(__('Error saving palettes.', 'ace-custom-environment'));
         });
     };
 
     return (
         <div className="color-options-app">
-            <h2>{__('Manage Color Palettes', 'custom-admin-color-options')}</h2>
+            <h2>{__('Manage Color Palettes', 'ace-custom-environment')}</h2>
             {message && <Notice status="info" isDismissible>{message}</Notice>}
             
             {palettes.map((palette) => (
@@ -91,10 +91,10 @@ const ColorOptionsApp = () => {
                         style={{ cursor: 'pointer' }}
                     >
                         <TextControl
-                            label={__('Palette Name', 'custom-admin-color-options')}
+                            label={__('Palette Name', 'ace-custom-environment')}
                             value={palette.name}
                             onChange={(value) => updatePaletteName(palette.id, value)}
-                            placeholder={__('Enter palette name...', 'custom-admin-color-options')}
+                            placeholder={__('Enter palette name...', 'ace-custom-environment')}
                         />
                     </CardHeader>
                     {palette.isOpen && (
@@ -113,7 +113,7 @@ const ColorOptionsApp = () => {
                             <PanelRow>
                                 <IconButton
                                     icon="trash"
-                                    label={__('Remove Palette', 'custom-admin-color-options')}
+                                    label={__('Remove Palette', 'ace-custom-environment')}
                                     onClick={() => removePalette(palette.id)}
                                     className="remove-palette-btn"
                                 />
@@ -125,13 +125,13 @@ const ColorOptionsApp = () => {
 
             <PanelRow>
                 <Button isPrimary onClick={addPalette}>
-                    {__('Add New Palette', 'custom-admin-color-options')}
+                    {__('Add New Palette', 'ace-custom-environment')}
                 </Button>
             </PanelRow>
 
             <PanelRow>
                 <Button isSecondary onClick={savePalettes}>
-                    {__('Save Palettes', 'custom-admin-color-options')}
+                    {__('Save Palettes', 'ace-custom-environment')}
                 </Button>
             </PanelRow>
         </div>
